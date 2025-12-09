@@ -4,6 +4,7 @@ const fs = require('fs');
 const path = require('path');
 require('dotenv').config();
 
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -16,6 +17,16 @@ const logsDir = path.join(__dirname, 'logs');
 if (!fs.existsSync(logsDir)) {
     fs.mkdirSync(logsDir);
 }
+
+// Endpoint: ส่งข้อมูลนักศึกษา (ชื่อ, นามสกุล, รหัส)
+app.get('/api/student', (req, res) => {
+    const studentData = {
+        firstName: 'เมธัส',
+        lastName: 'พรวิสุทธิ์',
+        studentId: '6604101371'
+    };
+    res.json(studentData);
+});
 
 // Endpoint demo: Return Git + Docker info และ log request
 app.get('/api/demo', (req, res) => {

@@ -8,6 +8,10 @@ COPY . .
 # Install dependencies
 RUN npm ci --legacy-peer-deps
 
+# Accept build argument for API URL
+ARG VITE_API_URL
+ENV VITE_API_URL=$VITE_API_URL
+
 # Build Quasar application
 RUN npx quasar build -m spa
 
