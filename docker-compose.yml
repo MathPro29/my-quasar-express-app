@@ -21,6 +21,7 @@ services:
       - "3000:3000"
     environment:
       - PORT=3000
+      - DATABASE_URL=postgresql://postgres.caigfijiaaousismpqee:Mathprodbpass@aws-1-ap-southeast-2.pooler.supabase.com:5432/postgres
     volumes:
       - ./backend/logs:/app/logs  # Persist logs
     networks:
