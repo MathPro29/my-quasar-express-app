@@ -21,6 +21,7 @@ FROM nginx:1.27-alpine
 # Copy build artifacts จาก stage 1
 COPY --from=builder /app/dist/spa /usr/share/nginx/html
 
+
 # Expose port
 EXPOSE 80
 
